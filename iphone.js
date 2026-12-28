@@ -1,3 +1,4 @@
+var _a;
 // Version iPhone : installation sur l'écran d'accueil, sans connexion, et Coran gardé par le navigateur.
 {
     const HOTE = "https://everyayah.com/data/", TXT = { warsh: "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh.json", hafs: "https://api.alquran.cloud/v1/quran/quran-uthmani" };
@@ -102,6 +103,9 @@
             a.src = S;
             a.play().catch(() => { });
         } }, { once: true, capture: true });
+    if ((_a = navigator.serviceWorker) === null || _a === void 0 ? void 0 : _a.controller)
+        navigator.serviceWorker.addEventListener("controllerchange", () => { if (scrollY < 9 && !document.getElementById("dlg").open)
+            location.reload(); }, { once: true });
     if ("serviceWorker" in navigator)
         addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(() => document.documentElement.dataset.pret = "1").catch(() => { }));
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
@@ -111,7 +115,7 @@
     try {
         vu = +localStorage.getItem("jp-installer") || 0;
     }
-    catch (_a) { }
+    catch (_b) { }
     if (ios && !installe && Date.now() - vu > 3 * 864e5)
         addEventListener("DOMContentLoaded", () => {
             const d = document.createElement("aside");
