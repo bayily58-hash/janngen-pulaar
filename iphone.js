@@ -1,6 +1,7 @@
-var _a;
 // Version iPhone : installation sur l'écran d'accueil, sans connexion, et Coran gardé par le navigateur.
-{
+;
+(function () {
+    var _a;
     const HOTE = "https://everyayah.com/data/", TXT = { warsh: "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranwarsh.json", hafs: "https://api.alquran.cloud/v1/quran/quran-uthmani" };
     const z = n => String(n).padStart(3, "0"), cle = p => location.origin + "/quran/" + p, K = "jp-qprets";
     const coffre = () => caches.open("coran");
@@ -129,4 +130,4 @@ var _a;
             catch (_a) { } };
             document.body.append(d);
         });
-}
+})();

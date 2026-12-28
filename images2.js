@@ -1,5 +1,6 @@
 // Dessins des mots ajoutés dans la version 9.0. Cadre 120 × 100.
-{
+;
+(function () {
     const N = "#18224f", B = "#4a2418", W = "#fff", R = "#d8432b", G = "#2d6b3a", Y = "#ffb01f", T = "#0b6e75", O = "#c98a3c", K = "#8a5a24", V = "#7d8497";
     const p = (d, f, x = "") => `<path d="${d}" fill="${f}" ${x}/>`, l = (d, c, w = 4) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, c = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`, e = (x, y, a, b, f, t = "") => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`, q = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
     Object.assign(PIC, {
@@ -63,4 +64,4 @@
         "societe-medicament": q(12, 38, 66, 28, 14, R) + p("M45 38H64Q78 38 78 52T64 66H45z", W) + c(92, 74, 15, "#cfe6f5") + l("M82 74H102", V, 3),
         "religion-mosquee": p("M30 92V54Q32 28 60 18Q88 28 90 54V92z", G) + q(94, 24, 12, 68, 2, "#1f4f2b") + p("M92 26L100 6L108 26z", Y) + p("M50 92V72Q60 58 70 72V92z", W) + `<path d="M64 6a7 7 0 1 0 0 10a5.500 5.500 0 1 1 0-10z" fill="${Y}"/>`
     });
-}
+})();

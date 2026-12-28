@@ -1,5 +1,6 @@
 // Version Android : tout reste sur le téléphone (IndexedDB), sans connexion.
-{
+;
+(function () {
     const open = new Promise((ok, no) => { const r = indexedDB.open("janngen", 1); r.onupgradeneeded = () => r.result.createObjectStore("docs"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
     const run = async (mode, f) => { const d = await open; return new Promise((ok, no) => { const t = d.transaction("docs", mode), q = f(t.objectStore("docs")); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error); }); };
     const seed = window.CONTENU || {}; // textes et sons livrés avec l'APK
@@ -120,4 +121,4 @@
     });
     addEventListener("DOMContentLoaded", () => { const i = document.getElementById("fPack"); i.onchange = () => { if (i.files[0])
         importer(i.files[0]); i.value = ""; }; });
-}
+})();

@@ -1,6 +1,7 @@
-var _a, _b, _c, _d, _e, _f, _g;
-var _h;
-{
+;
+(function () {
+    var _a, _b, _c, _d, _e, _f, _g;
+    var _h;
     const $ = i => document.getElementById(i);
     const esc = s => String(s !== null && s !== void 0 ? s : "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
     const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ɓ/g, "b").replace(/ɗ/g, "d").replace(/ƴ/g, "y").replace(/ŋ/g, "n").replace(/œ/g, "oe").replace(/[’ʼ']/g, "");
@@ -1595,4 +1596,4 @@ ${fl("nature-feuille", 104, 122, 70, 150, "end")}${fl("nature-racine", 212, 248,
         }
         catch (_b) { }
     })();
-}
+})();

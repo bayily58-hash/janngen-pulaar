@@ -583,7 +583,8 @@ Hol ɗo Nelaaɗo (JKM) jibinaa?|Makka|Madiina|Qudsu
 Hol adiiɗo goonɗinde mo?|Khadiijata|Umar|Abuu Lahab
 Ferngo waɗi ko hitaande honnde?|622|570|632
 `;
-{ // jokkondirde pulaar e farayse
+;
+(function () {
     let id = "", n = 0;
     const M = {};
     for (const l of DIINE_FF.trim().split("\n"))
@@ -611,4 +612,4 @@ Ferngo waɗi ko hitaande honnde?|622|570|632
         c.Q.forEach((x, i) => { const [a, ...o] = q[i].split("|"); x[2] = a; x[3] = o; if (o.length !== x[1].length)
             console.error("DIINE ?", c.id, i); });
     }
-}
+})();
