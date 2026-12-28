@@ -26,6 +26,7 @@ small,.fr{color:var(--soft);font-size:15px}
 .on{background:var(--btn)!important;color:var(--btnink)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}body:not(.play):not(.full):not(.hello){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}#toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+dialog:not([open]){display:none}.vieux dialog[open]{display:block;position:fixed;top:50%;left:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);z-index:50;box-shadow:0 0 0 200vmax #0b1130b0;-webkit-overflow-scrolling:touch}
 #pose{position:fixed;left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;z-index:8;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:20px;background:#18224f;color:#fff;box-shadow:0 8px 30px #0007}#pose img{width:52px;height:52px;border-radius:12px;flex:none}#pose>div{flex:1;line-height:1.35}#pose small{display:block;color:#cfe6e4;font-size:14px}#pose ol{margin:8px 0;padding-left:20px;font-size:16px}#pose svg{width:20px;height:20px;fill:none;stroke:#ffc93c;stroke-width:2;vertical-align:-4px}#pose button{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;color:#fff;font-size:20px}body.play #pose,body.full #pose,body.hello #pose{display:none}
 </style></head><body>
 <style>
@@ -36,7 +37,7 @@ header>b{font-size:20px;line-height:1.15;flex:1}header small{display:block;color
 #studioBtn{background:#fff;color:#0b4f56;padding:4px 14px;font-weight:700}
 </style>
 <header><button id="bk" data-a="retour" aria-label="Retour" hidden></button><span id="logo"></span><b id="ti">Janngen Pulaar</b><button id="studioBtn" data-a="tab" data-v="studio" hidden>Studio</button></header>
-<main id="view"></main>
+<main id="view"><p id="attente" style="padding:30px 0;font-size:20px"><b lang="ff">Ina udditoo…</b><br>Ouverture…</p><noscript>JavaScript est coupé. Activez-le dans Réglages, Safari, Avancé.</noscript></main>
 <style>
 .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 28px;margin-top:18px}
 .parts button{text-align:left;padding:14px 0;border-radius:0;border-top:3px solid var(--sun)}.parts b{display:block;font-size:22px}
@@ -79,7 +80,7 @@ nav button{padding:7px 2px 6px;font-size:15px;font-weight:700;line-height:1.15;b
 .al32{grid-template-columns:repeat(6,1fr);max-width:560px}.al32 button{min-height:58px}.mapw{overflow:hidden}.lcard{border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--line);margin-top:14px}.lcard .field .pic{height:min(22vh,190px)}.lbody{padding:12px 16px 16px}.syl .au{background:#bfe3e3;color:#18224f}.grid button{position:relative}.tk{position:absolute;right:7px;top:7px;width:10px;height:10px;border-radius:50%;background:#1c7c4a;border:1px solid #fff}
 .hare{display:block;width:120px;height:auto;flex:none}.hare .ears{transform-origin:60px 50px;animation:ear 2.6s ease-in-out infinite}.hare.h-good,.hare.h-win{animation:hop .55s ease-out 2}@keyframes ear{0%,86%,100%{transform:none}92%{transform:rotate(4deg)}}@keyframes hop{40%{transform:translateY(-14px)}}
 .gn{display:flex;align-items:center;gap:10px;min-height:76px}.gn .hare{width:58px}.gn .say{flex:1}.hs{display:flex;align-items:center;gap:12px;margin-top:20px}.hs .hare{width:84px}.hs>div{background:var(--tint);border-radius:16px 16px 16px 3px;padding:12px 16px}.hs b,.hs span{display:block}.hs b{font-size:20px}
-.party{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}.party i{position:absolute;top:-16px;width:11px;height:16px;border-radius:3px;animation:fall 2.4s ease-in both}@keyframes fall{to{transform:translateY(108vh) rotate(620deg)}}
+.party{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none;z-index:20}.party i{position:absolute;top:-16px;width:11px;height:16px;border-radius:3px;animation:fall 2.4s ease-in both}@keyframes fall{to{transform:translateY(108vh) rotate(620deg)}}
 .wn{display:flex;align-items:flex-end;justify-content:center;gap:8px}.wn .hare{width:130px}.nc{width:130px;background:#d9774a;border-radius:16px;padding:8px}.gain{background:#ffc93c;color:#18224f;border-radius:14px;padding:10px 16px;font-size:19px}
 .pen{margin-top:16px;background:#d9774a;border-radius:18px;padding:18px 12px 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;border:6px solid #8a5a24;justify-items:center;min-height:220px}.pen svg{width:100%}.pen .hare{width:110px}
 .scn{display:block;width:100%;height:auto}.field.sc{padding:0;background:none}.field.sc .scn{height:min(38vh,340px)}
@@ -179,6 +180,7 @@ mark{background:#ffe08a;color:#18224f;border-radius:5px;padding:0 3px}.exs{margi
 <input type="file" id="fSound" accept="audio/*,video/mp4,video/webm,video/3gpp" hidden>
 <input type="file" id="fLong" accept="audio/*" hidden>
 <input type="file" id="fLogo" accept="image/*" hidden>
+<script src="compat.js"></script>
 <script src="icones.js"></script>
 <script src="images.js"></script>
 <input type="file" id="fPack" accept="application/json,application/octet-stream,text/plain" hidden>

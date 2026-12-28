@@ -207,11 +207,11 @@ rire|to laugh|tou laf|reír|ridere|ضَحِكَ
 pleurer|to cry|tou kraï|llorar|piangere|بَكَى
 respirer|to breathe|tou briidh|respirar|respirare|تَنَفَّسَ
 etre-sain|to be healthy|tou bi hèl-thi|estar sano|stare bene|صَحَّ
-`.trim().split("\n").reduce((t, l) => { if (l[0] === "@") return l.slice(1); const [i, en, enL, es, it, ar] = l.split("|"); LGW[t + "-" + i] = {en, enL, es, it, ar}; return t; }, "");
-
+`.trim().split("\n").reduce((t, l) => { if (l[0] === "@")
+    return l.slice(1); const [i, en, enL, es, it, ar] = l.split("|"); LGW[t + "-" + i] = { en, enL, es, it, ar }; return t; }, "");
 // Phrases et petits mots en plus : identifiant|pulaar|français|anglais|lecture|espagnol|italien|arabe
 const LGP = [];
-const LGT = {moi:["Hollitde hoore mum", "Se présenter"], petits:["Kelme tokoose", "Petits mots"], question:["Naamnde", "Questions"], marche:["To luumo", "Au marché"], soin:["To cafroowo", "Chez le soignant"], ecole:["To duɗal", "À l'école"], route:["E laawol", "En route"], couleurs:["Goobi e mbaadiiji", "Couleurs et qualités"]};
+const LGT = { moi: ["Hollitde hoore mum", "Se présenter"], petits: ["Kelme tokoose", "Petits mots"], question: ["Naamnde", "Questions"], marche: ["To luumo", "Au marché"], soin: ["To cafroowo", "Chez le soignant"], ecole: ["To duɗal", "À l'école"], route: ["E laawol", "En route"], couleurs: ["Goobi e mbaadiiji", "Couleurs et qualités"] };
 `
 @moi
 nom|Innde am ko Aamadu.|Je m'appelle Amadou.|My name is Amadou.|maï néïm iz A-ma-dou|Me llamo Amadou.|Mi chiamo Amadou.|اِسْمِي أَمَادُو.
@@ -291,11 +291,11 @@ petit|tokooso|petit|small|smol|pequeño|piccolo|صَغِير
 bon|moƴƴo|bon|good|goud|bueno|buono|طَيِّب
 mauvais|bonɗo|mauvais|bad|bad|malo|cattivo|سَيِّئ
 nouveau|keso|nouveau|new|nyou|nuevo|nuovo|جَدِيد
-`.trim().split("\n").reduce((t, l) => { if (l[0] === "@") return l.slice(1); const [i, pl, fr, en, enL, es, it, ar] = l.split("|"), id = "f-" + t + "-" + i; LGP.push([id, t, pl, fr]); LGW[id] = {en, enL, es, it, ar}; return t; }, "");
-
+`.trim().split("\n").reduce((t, l) => { if (l[0] === "@")
+    return l.slice(1); const [i, pl, fr, en, enL, es, it, ar] = l.split("|"), id = "f-" + t + "-" + i; LGP.push([id, t, pl, fr]); LGW[id] = { en, enL, es, it, ar }; return t; }, "");
 // Alphabets : lettre|nom de la lettre (lecture)|identifiant du mot exemple, ou mot=lecture=français
 const LGA = {
-fr:`a|a|nature-arbre
+    fr: `a|a|nature-arbre
 b|bé|nature-brousse
 c|cé|maison-chemin
 d|dé|corps-dent
@@ -321,7 +321,7 @@ w|double vé|week-end==
 x|iks|nombres-10
 y|i grec|yeux==
 z|zède|zéro==`,
-en:`a|éï|ant=ènnt=fourmi
+    en: `a|éï|ant=ènnt=fourmi
 b|bii|maison-livre
 c|sii|animaux-vache
 d|dii|animaux-chien
@@ -347,7 +347,7 @@ w|dobl-you|nature-eau
 x|èks|box=boks=boîte
 y|waï|jours-hier
 z|zèd|zebra=zè-bra=zèbre`,
-es:`a|a|nature-eau
+    es: `a|a|nature-eau
 b|bé|maison-pirogue
 c|cé|maison-maison
 d|dé|corps-dent
@@ -374,7 +374,7 @@ w|doblé ouvé|web==web
 x|ékiss|taxi==taxi
 y|yé|petits-moi
 z|séta|zapato==chaussure`,
-it:`a|a|nature-eau
+    it: `a|a|nature-eau
 b|bi|corps-bouche
 c|tchi|maison-maison
 d|di|corps-dent
@@ -395,7 +395,7 @@ t|ti|corps-tete
 u|ou|animaux-oiseau
 v|vou|nature-vent
 z|dzèta|maison-houe`,
-ar:`ا|alif|animaux-lion
+    ar: `ا|alif|animaux-lion
 ب|bâ'|maison-porte
 ت|tâ'|famille-eleve
 ث|thâ'|animaux-taureau
@@ -426,7 +426,7 @@ ar:`ا|alif|animaux-lion
 };
 // Règles de lecture : écrit|se lit (à la française)|exemple|lecture|pulaar|français
 const LGR = {
-fr:`ou|u du pulaar|jour|juur|Ou ina janngee u.|« ou » se lit comme le u du pulaar.
+    fr: `ou|u du pulaar|jour|juur|Ou ina janngee u.|« ou » se lit comme le u du pulaar.
 u|son nouveau|lune|lun|U farayse alaa e Pulaar: fonndu tonndi maa, wiyaa i.|« u » n'existe pas en pulaar : avancez les lèvres et dites i.
 é|e du pulaar|été|ete|É ina janngee e.|« é » se lit comme le e du pulaar.
 an, on, in|voix dans le nez|pain, bon|peŋ, boŋ|N ngal haaletaake: daande ndee ina yaltira e hinere.|Le n ne se prononce pas : la voix passe par le nez.
@@ -435,7 +435,7 @@ gn|ñ du pulaar|agneau|año|Gn ina janngee ñ.|« gn » se lit comme le ñ du pu
 au, eau|o du pulaar|eau|o|Au e eau ina njanngee o.|« au » et « eau » se lisent o.
 oi|wa du pulaar|trois|trwa|Oi ina janngee wa.|« oi » se lit comme wa.
 -ent, -s, -t|rien|ils parlent, petit|il parl, peti|Alkule cakkitiiɗe ko ɓuri heewde njanngetaake.|Les dernières lettres ne se prononcent souvent pas.`,
-en:`th|langue entre les dents|three|thrii|Naatnu ɗemngal hakkunde ñiiƴe, wuttu.|Mettez la langue entre les dents et soufflez.
+    en: `th|langue entre les dents|three|thrii|Naatnu ɗemngal hakkunde ñiiƴe, wuttu.|Mettez la langue entre les dents et soufflez.
 th|dh, avec la voix|father|fa-dheur|Hono non, kono e daande.|Pareil, mais avec la voix.
 ee, ea|ii|tree, eat|trii, iit|Ee e ea ina njanngee ii.|« ee » et « ea » se lisent i long.
 oo|ou|moon|mounn|Oo ina janngee uu.|« oo » se lit ou.
@@ -446,7 +446,7 @@ i, y|aï|five, my|faïv, maï|I ina heewi janngeede ay.|« i » se lit souvent a
 a...e|éï|name|néïm|A ina heewi janngeede ey so e jokkii.|« a » se lit souvent éï devant une syllabe avec e muet.
 h|soufflé|house|hawss|H ina wuttee, hono Pulaar.|Le h se souffle, comme en pulaar.
 kn, wr|n, r|know, write|no-ou, raït|K e W njanngetaake ɗoo.|Le k et le w ne se prononcent pas ici.`,
-es:`ñ|gn|niño|nigno|Ñ ko hono ñ Pulaar.|Le « ñ » est le même qu'en pulaar.
+    es: `ñ|gn|niño|nigno|Ñ ko hono ñ Pulaar.|Le « ñ » est le même qu'en pulaar.
 ll|y|calle|kayé|Ll ina janngee y.|« ll » se lit y.
 j, ge, gi|kh, dans la gorge|hijo, gente|ikho, khénnté|J ina yaltira e daande, hono خ arab.|Le « j » vient de la gorge, comme le خ arabe.
 ch|tch|noche|notché|Ch ko hono c Pulaar.|« ch » se lit tch, comme le c du pulaar.
@@ -457,7 +457,7 @@ z, ce, ci|s|cinco|sinnko|Z e C ina njanngee s (Espaañ: hono th engele).|« z »
 que, qui|ké, ki|queso|késso|Que ina janngee ke.|« que » se lit ké, « qui » se lit ki.
 rr, r-|r roulé fort|perro|pérro|R ina dogna ɗemngal, hono Pulaar.|Le « r » se roule, comme en pulaar.
 v|b|vaca|baka|V ina janngee b.|« v » se lit b.`,
-it:`ce, ci|tché, tchi|dieci|diétchi|Ce, ci ko hono c Pulaar.|« ce », « ci » se lisent tché, tchi, comme le c du pulaar.
+    it: `ce, ci|tché, tchi|dieci|diétchi|Ce, ci ko hono c Pulaar.|« ce », « ci » se lisent tché, tchi, comme le c du pulaar.
 che, chi|ké, ki|chi|ki|Che, chi ina njanngee ke, ki.|« che », « chi » se lisent ké, ki.
 ge, gi|djé, dji|giorno|djorno|Ge, gi ko hono j Pulaar.|« ge », « gi » se lisent djé, dji, comme le j du pulaar.
 ghe, ghi|gué, gui|spaghetti|spaguetti|Ghe, ghi ina njanngee ge, gi Pulaar.|« ghe », « ghi » se lisent gué, gui.
@@ -467,7 +467,7 @@ sce, sci|ché, chi|pesce|péché|Sce, sci ko hono ch farayse.|« sce », « sci 
 u|ou|luna|louna|U ko hono u Pulaar.|« u » se lit ou, comme en pulaar.
 z|ts ou dz|grazie|gratsié|Z ina janngee ts walla dz.|« z » se lit ts ou dz.
 tt, cc, ll|lettre appuyée|notte|notté|Alkule coowaaɗe ina teddinee, hono Pulaar.|Les lettres doublées s'appuient, comme en pulaar.`,
-ar:`→|de droite à gauche|بَاب|bâb|Arab ina janngee gila ñaamo haa nano.|L'arabe se lit de droite à gauche.
+    ar: `→|de droite à gauche|بَاب|bâb|Arab ina janngee gila ñaamo haa nano.|L'arabe se lit de droite à gauche.
 بَ|a|كَتَبَ|kataba|Diiɗol dow: a. Ina wiyee fatha.|Le petit trait au-dessus se lit a (fatha).
 بُ|ou|كُتُب|koutoub|Dambal dow: u. Ina wiyee damma.|Le petit و au-dessus se lit ou (damma).
 بِ|i|بِنْت|binnt|Diiɗol les: i. Ina wiyee kasra.|Le petit trait au-dessous se lit i (kasra).
@@ -493,4 +493,4 @@ const LUNE = `مُحَرَّم|Mouharram|Muharram||10: ñalawma Aasuraa.|Le 10 :
 شَوَّال|Chawwal|Shawwal||1: juulde koorka.|Le 1er : fête de fin du ramadan (Korité).
 ذُو القَعْدَة|Dhoul-Qa'da|Dhul-Qadah|||
 ذُو الحِجَّة|Dhoul-Hijja|Dhul-Hijjah|lewru taaske|Hajju. 10: juulde taaske.|Le Hajj. Le 10 : Tabaski.`.split("\n").map(l => l.split("|"));
-LUNE.forEach(([ar, , en], i) => LGW["n-lune-" + (i + 1)] = {ar, en, enL:"", es:i === 8 ? "Ramadán" : "", it:i === 8 ? "Ramadan" : ""});
+LUNE.forEach(([ar, , en], i) => LGW["n-lune-" + (i + 1)] = { ar, en, enL: "", es: i === 8 ? "Ramadán" : "", it: i === 8 ? "Ramadan" : "" });

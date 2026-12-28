@@ -607,67 +607,110 @@ Quand on dit son nom, on ajoute : paix et salut sur lui (PSL). Par respect, l'ap
 // lecture du texte ci-dessus
 const DIINE = [];
 for (const l of DIINE_TXT.trim().split("\n")) {
-  const c = DIINE[DIINE.length - 1], s = c?.S[c.S.length - 1];
-  if (l.startsWith("## ")) { const [id, pl, fr, g] = l.slice(3).split("|"); c.S.push({id:c.id + "-" + id, pl, fr, g, L:[]}); }
-  else if (l.startsWith("# ")) { const [id, pl, fr] = l.slice(2).split("|"); DIINE.push({id, pl, fr, I:[], S:[], Q:[]}); }
-  else if (l.startsWith("> ")) c.I.push(l.slice(2).split("|"));
-  else if (l.startsWith("? ")) { const [q, ...o] = l.slice(2).split("|"); c.Q.push([q, o]); }
-  else if (s.g === "t" || s.g === "a") s.L.push(l.split("|"));
-  else { const [fr, pl = ""] = l.split("="); s.L.push([pl, fr]); }
+    const c = DIINE[DIINE.length - 1], s = c === null || c === void 0 ? void 0 : c.S[c.S.length - 1];
+    if (l.startsWith("## ")) {
+        const [id, pl, fr, g] = l.slice(3).split("|");
+        c.S.push({ id: c.id + "-" + id, pl, fr, g, L: [] });
+    }
+    else if (l.startsWith("# ")) {
+        const [id, pl, fr] = l.slice(2).split("|");
+        DIINE.push({ id, pl, fr, I: [], S: [], Q: [] });
+    }
+    else if (l.startsWith("> "))
+        c.I.push(l.slice(2).split("|"));
+    else if (l.startsWith("? ")) {
+        const [q, ...o] = l.slice(2).split("|");
+        c.Q.push([q, o]);
+    }
+    else if (s.g === "t" || s.g === "a")
+        s.L.push(l.split("|"));
+    else {
+        const [fr, pl = ""] = l.split("=");
+        s.L.push([pl, fr]);
+    }
 }
 MENUS.push(["diine", "Diine", "Religion"]);
-
 /* ---------- calcul de l'héritage, en 24es ---------- */
-function partage({sp = "", nw = 1, pere = 0, mere = 0, fils = 0, filles = 0, freres = 0, soeurs = 0}) {
-  const R = [], add = (nom, n, p, why) => R.push({nom, n, p, why}), enf = fils + filles > 0, sib = freres + soeurs;
-  if (sp === "m") add("Mari", 1, enf ? 6 : 12, enf ? "1/4" : "1/2");
-  if (sp === "f") add(nw > 1 ? "Épouses" : "Épouse", nw, enf ? 3 : 6, enf ? "1/8" : "1/4");
-  const conj = R[0]?.p || 0;
-  if (mere) { if (enf || sib >= 2) add("Mère", 1, 4, "1/6"); else if (pere && sp) add("Mère", 1, (24 - conj) / 3, "1/3 du reste après l'époux ou l'épouse"); else add("Mère", 1, 8, "1/3"); }
-  if (filles && !fils) add(filles > 1 ? "Filles" : "Fille", filles, filles > 1 ? 16 : 12, filles > 1 ? "2/3" : "1/2");
-  if (pere && enf) add("Père", 1, 4, "1/6");
-  const libre = sib && !fils && !pere;
-  if (libre && soeurs && !freres && !filles) add(soeurs > 1 ? "Sœurs" : "Sœur", soeurs, soeurs > 1 ? 16 : 12, soeurs > 1 ? "2/3" : "1/2");
-  const T = R.reduce((a, x) => a + x.p, 0); let D = Math.max(24, T), reste = D - T;
-  const deux = (g, G, f, F, why) => { const u = reste / (2 * g + f); if (g) add(G + (g > 1 ? "s" : ""), g, u * 2 * g, why); if (f) add(F + (f > 1 ? "s" : ""), f, u * f, why); reste = 0; };
-  if (reste > 1e-9) {
-    if (fils) deux(fils, "Fils".replace(/s$/, fils > 1 ? "" : "s"), filles, "Fille", "le reste, un fils pour deux filles");
-    else if (pere) { const p = R.find(x => x.nom === "Père"); if (p) { p.p += reste; p.why = "1/6 et le reste"; } else add("Père", 1, reste, "le reste"); reste = 0; }
-    else if (libre && (freres || filles)) deux(freres, "Frère", soeurs, "Sœur", freres && soeurs ? "le reste, un frère pour deux sœurs" : "le reste");
-  }
-  return {R, D, reste, awl:T > 24, ecarte:sib && !libre};
+function partage({ sp = "", nw = 1, pere = 0, mere = 0, fils = 0, filles = 0, freres = 0, soeurs = 0 }) {
+    var _a;
+    const R = [], add = (nom, n, p, why) => R.push({ nom, n, p, why }), enf = fils + filles > 0, sib = freres + soeurs;
+    if (sp === "m")
+        add("Mari", 1, enf ? 6 : 12, enf ? "1/4" : "1/2");
+    if (sp === "f")
+        add(nw > 1 ? "Épouses" : "Épouse", nw, enf ? 3 : 6, enf ? "1/8" : "1/4");
+    const conj = ((_a = R[0]) === null || _a === void 0 ? void 0 : _a.p) || 0;
+    if (mere) {
+        if (enf || sib >= 2)
+            add("Mère", 1, 4, "1/6");
+        else if (pere && sp)
+            add("Mère", 1, (24 - conj) / 3, "1/3 du reste après l'époux ou l'épouse");
+        else
+            add("Mère", 1, 8, "1/3");
+    }
+    if (filles && !fils)
+        add(filles > 1 ? "Filles" : "Fille", filles, filles > 1 ? 16 : 12, filles > 1 ? "2/3" : "1/2");
+    if (pere && enf)
+        add("Père", 1, 4, "1/6");
+    const libre = sib && !fils && !pere;
+    if (libre && soeurs && !freres && !filles)
+        add(soeurs > 1 ? "Sœurs" : "Sœur", soeurs, soeurs > 1 ? 16 : 12, soeurs > 1 ? "2/3" : "1/2");
+    const T = R.reduce((a, x) => a + x.p, 0);
+    let D = Math.max(24, T), reste = D - T;
+    const deux = (g, G, f, F, why) => { const u = reste / (2 * g + f); if (g)
+        add(G + (g > 1 ? "s" : ""), g, u * 2 * g, why); if (f)
+        add(F + (f > 1 ? "s" : ""), f, u * f, why); reste = 0; };
+    if (reste > 1e-9) {
+        if (fils)
+            deux(fils, "Fils".replace(/s$/, fils > 1 ? "" : "s"), filles, "Fille", "le reste, un fils pour deux filles");
+        else if (pere) {
+            const p = R.find(x => x.nom === "Père");
+            if (p) {
+                p.p += reste;
+                p.why = "1/6 et le reste";
+            }
+            else
+                add("Père", 1, reste, "le reste");
+            reste = 0;
+        }
+        else if (libre && (freres || filles))
+            deux(freres, "Frère", soeurs, "Sœur", freres && soeurs ? "le reste, un frère pour deux sœurs" : "le reste");
+    }
+    return { R, D, reste, awl: T > 24, ecarte: sib && !libre };
 }
-
 /* ---------- dessins : aucun personnage ---------- */
 const mosq = '<path d="M20 90V52h80v38z" fill="#fff3c0"/><path d="M36 52q0-24 24-30 24 6 24 30z" fill="#0b6e75"/><path d="M60 22v-8" stroke="#18224f" stroke-width="3"/><path d="M60 5a5 5 0 1 0 5 7 6 6 0 0 1-5-7z" fill="#c9361f"/><path d="M8 90V32l6-10 6 10v58zM100 90V32l6-10 6 10v58z" fill="#e8925c"/><path d="M50 90V72q0-10 10-12 10 2 10 12v18z" fill="#18224f"/>';
 Object.assign(PIC, {
-"diine-foi":'<path d="M60 26Q38 14 12 22v58q26-8 48 4 22-12 48-4V22Q82 14 60 26z" fill="#0b6e75"/><path d="M60 30Q40 20 20 26v46q22-5 40 5 18-10 40-5V26Q80 20 60 30z" fill="#fff"/><path d="M60 30v47" stroke="#0b6e75" stroke-width="3"/><path d="M28 38q12-3 24 2M28 48q12-3 24 2M28 58q12-3 24 2M68 40q12-5 24-2M68 50q12-5 24-2M68 60q12-5 24-2" stroke="#c9361f" stroke-width="3" fill="none"/>',
-"diine-purete":'<path d="M34 40h42q12 22 4 48H30q-8-26 4-48z" fill="#e8925c"/><path d="M40 40q15-26 30 0" fill="none" stroke="#a5351f" stroke-width="6"/><path d="M78 56q14-2 18-20l10 4" fill="none" stroke="#e8925c" stroke-width="8"/><path d="M106 48q8 12 0 16-8-4 0-16zM100 70q8 12 0 16-8-4 0-16z" fill="#0b7f87"/><path d="M32 62h48" stroke="#fff3c0" stroke-width="5"/>',
-"diine-priere":mosq,
-"diine-repare":'<path d="M34 12h52v76H34z" fill="#c9361f"/><path d="M41 19h38v62H41z" fill="#ffc93c"/><path d="M47 75V46q0-14 13-20 13 6 13 20v29z" fill="#0b6e75"/><path d="M36 88v8M46 88v8M56 88v8M66 88v8M76 88v8M84 88v8" stroke="#18224f" stroke-width="2"/><path d="M98 34a14 14 0 1 1-3 22M94 64v-10h10" fill="none" stroke="#1c7c4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
-"diine-jeune":'<path d="M62 8a34 34 0 1 0 32 46A28 28 0 0 1 62 8z" fill="#ffc93c"/><path d="M86 14l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#c9361f"/><path d="M26 84h68q-6 12-34 12T26 84z" fill="#0b6e75"/><ellipse cx="46" cy="80" rx="10" ry="6" fill="#7a3b1c"/><ellipse cx="62" cy="77" rx="10" ry="6" fill="#92481f"/><ellipse cx="76" cy="81" rx="10" ry="6" fill="#7a3b1c"/>',
-"diine-zakat":'<path d="M24 62h72q-4 28-36 28T24 62z" fill="#a5351f"/><circle cx="46" cy="50" r="13" fill="#ffc93c" stroke="#e0a920" stroke-width="4"/><circle cx="74" cy="50" r="13" fill="#ffc93c" stroke="#e0a920" stroke-width="4"/><circle cx="60" cy="30" r="13" fill="#c5cad6" stroke="#8d94a8" stroke-width="4"/><path d="M20 62h80" stroke="#18224f" stroke-width="5" stroke-linecap="round"/>',
-"diine-hajj":'<path d="M6 92h108v4H6z" fill="#e0a920"/><path d="M24 24l36-10 36 10v62l-36 8-36-8z" fill="#18224f"/><path d="M60 14v80" stroke="#333e70" stroke-width="2"/><path d="M24 38l36 6 36-6v9l-36 6-36-6z" fill="#ffc93c"/><path d="M70 91V62l12-3v29z" fill="#e0a920"/>',
-"diine-mariage":'<circle cx="46" cy="58" r="24" fill="none" stroke="#e0a920" stroke-width="8"/><circle cx="76" cy="58" r="24" fill="none" stroke="#ffc93c" stroke-width="8"/><path d="M46 34l-9-10 5-8h8l5 8z" fill="#5cc0c0"/><path d="M60 40a24 24 0 0 1 8 25" fill="none" stroke="#e0a920" stroke-width="8"/>',
-"diine-heritage":'<path d="M60 12v72M38 88h44" stroke="#18224f" stroke-width="6" stroke-linecap="round"/><path d="M18 28h84" stroke="#18224f" stroke-width="5" stroke-linecap="round"/><path d="M22 28L8 60h30zM98 28L84 60h30z" fill="none" stroke="#0b6e75" stroke-width="3"/><path d="M6 60h34q-3 14-17 14T6 60z" fill="#ffc93c"/><path d="M82 60h34q-3 14-17 14T82 60z" fill="#e8925c"/>',
-"diine-vie":'<path d="M60 92V46" stroke="#7a3b1c" stroke-width="9"/><circle cx="60" cy="34" r="24" fill="#1c7c4a"/><circle cx="38" cy="46" r="16" fill="#2d8a50"/><circle cx="82" cy="46" r="16" fill="#2d8a50"/><circle cx="50" cy="32" r="4" fill="#ffc93c"/><circle cx="70" cy="28" r="4" fill="#ffc93c"/><circle cx="84" cy="48" r="4" fill="#ffc93c"/><circle cx="38" cy="50" r="4" fill="#ffc93c"/><path d="M20 93h80" stroke="#e0a920" stroke-width="6" stroke-linecap="round"/>',
-"diine-prophete":'<path d="M0 78q30-12 60 0t60 0v22H0z" fill="#e8a44c"/><path d="M34 80V50q0-26 26-32 26 6 26 32v30z" fill="#1c7c4a"/><path d="M60 18V9" stroke="#e0a920" stroke-width="4"/><circle cx="60" cy="7" r="4" fill="#ffc93c"/><path d="M30 60h60v24H30z" fill="#fff3c0"/><path d="M38 84V74q0-6 5-7 5 1 5 7v10zM55 84V74q0-6 5-7 5 1 5 7v10zM72 84V74q0-6 5-7 5 1 5 7v10z" fill="#0b6e75"/><path d="M100 82V46M100 48q-10-8-16-2M100 48q10-8 16-2M100 48q-4-12-12-12M100 48q4-12 12-12" stroke="#2d6b3a" stroke-width="4" fill="none"/>'
+    "diine-foi": '<path d="M60 26Q38 14 12 22v58q26-8 48 4 22-12 48-4V22Q82 14 60 26z" fill="#0b6e75"/><path d="M60 30Q40 20 20 26v46q22-5 40 5 18-10 40-5V26Q80 20 60 30z" fill="#fff"/><path d="M60 30v47" stroke="#0b6e75" stroke-width="3"/><path d="M28 38q12-3 24 2M28 48q12-3 24 2M28 58q12-3 24 2M68 40q12-5 24-2M68 50q12-5 24-2M68 60q12-5 24-2" stroke="#c9361f" stroke-width="3" fill="none"/>',
+    "diine-purete": '<path d="M34 40h42q12 22 4 48H30q-8-26 4-48z" fill="#e8925c"/><path d="M40 40q15-26 30 0" fill="none" stroke="#a5351f" stroke-width="6"/><path d="M78 56q14-2 18-20l10 4" fill="none" stroke="#e8925c" stroke-width="8"/><path d="M106 48q8 12 0 16-8-4 0-16zM100 70q8 12 0 16-8-4 0-16z" fill="#0b7f87"/><path d="M32 62h48" stroke="#fff3c0" stroke-width="5"/>',
+    "diine-priere": mosq,
+    "diine-repare": '<path d="M34 12h52v76H34z" fill="#c9361f"/><path d="M41 19h38v62H41z" fill="#ffc93c"/><path d="M47 75V46q0-14 13-20 13 6 13 20v29z" fill="#0b6e75"/><path d="M36 88v8M46 88v8M56 88v8M66 88v8M76 88v8M84 88v8" stroke="#18224f" stroke-width="2"/><path d="M98 34a14 14 0 1 1-3 22M94 64v-10h10" fill="none" stroke="#1c7c4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+    "diine-jeune": '<path d="M62 8a34 34 0 1 0 32 46A28 28 0 0 1 62 8z" fill="#ffc93c"/><path d="M86 14l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#c9361f"/><path d="M26 84h68q-6 12-34 12T26 84z" fill="#0b6e75"/><ellipse cx="46" cy="80" rx="10" ry="6" fill="#7a3b1c"/><ellipse cx="62" cy="77" rx="10" ry="6" fill="#92481f"/><ellipse cx="76" cy="81" rx="10" ry="6" fill="#7a3b1c"/>',
+    "diine-zakat": '<path d="M24 62h72q-4 28-36 28T24 62z" fill="#a5351f"/><circle cx="46" cy="50" r="13" fill="#ffc93c" stroke="#e0a920" stroke-width="4"/><circle cx="74" cy="50" r="13" fill="#ffc93c" stroke="#e0a920" stroke-width="4"/><circle cx="60" cy="30" r="13" fill="#c5cad6" stroke="#8d94a8" stroke-width="4"/><path d="M20 62h80" stroke="#18224f" stroke-width="5" stroke-linecap="round"/>',
+    "diine-hajj": '<path d="M6 92h108v4H6z" fill="#e0a920"/><path d="M24 24l36-10 36 10v62l-36 8-36-8z" fill="#18224f"/><path d="M60 14v80" stroke="#333e70" stroke-width="2"/><path d="M24 38l36 6 36-6v9l-36 6-36-6z" fill="#ffc93c"/><path d="M70 91V62l12-3v29z" fill="#e0a920"/>',
+    "diine-mariage": '<circle cx="46" cy="58" r="24" fill="none" stroke="#e0a920" stroke-width="8"/><circle cx="76" cy="58" r="24" fill="none" stroke="#ffc93c" stroke-width="8"/><path d="M46 34l-9-10 5-8h8l5 8z" fill="#5cc0c0"/><path d="M60 40a24 24 0 0 1 8 25" fill="none" stroke="#e0a920" stroke-width="8"/>',
+    "diine-heritage": '<path d="M60 12v72M38 88h44" stroke="#18224f" stroke-width="6" stroke-linecap="round"/><path d="M18 28h84" stroke="#18224f" stroke-width="5" stroke-linecap="round"/><path d="M22 28L8 60h30zM98 28L84 60h30z" fill="none" stroke="#0b6e75" stroke-width="3"/><path d="M6 60h34q-3 14-17 14T6 60z" fill="#ffc93c"/><path d="M82 60h34q-3 14-17 14T82 60z" fill="#e8925c"/>',
+    "diine-vie": '<path d="M60 92V46" stroke="#7a3b1c" stroke-width="9"/><circle cx="60" cy="34" r="24" fill="#1c7c4a"/><circle cx="38" cy="46" r="16" fill="#2d8a50"/><circle cx="82" cy="46" r="16" fill="#2d8a50"/><circle cx="50" cy="32" r="4" fill="#ffc93c"/><circle cx="70" cy="28" r="4" fill="#ffc93c"/><circle cx="84" cy="48" r="4" fill="#ffc93c"/><circle cx="38" cy="50" r="4" fill="#ffc93c"/><path d="M20 93h80" stroke="#e0a920" stroke-width="6" stroke-linecap="round"/>',
+    "diine-prophete": '<path d="M0 78q30-12 60 0t60 0v22H0z" fill="#e8a44c"/><path d="M34 80V50q0-26 26-32 26 6 26 32v30z" fill="#1c7c4a"/><path d="M60 18V9" stroke="#e0a920" stroke-width="4"/><circle cx="60" cy="7" r="4" fill="#ffc93c"/><path d="M30 60h60v24H30z" fill="#fff3c0"/><path d="M38 84V74q0-6 5-7 5 1 5 7v10zM55 84V74q0-6 5-7 5 1 5 7v10zM72 84V74q0-6 5-7 5 1 5 7v10z" fill="#0b6e75"/><path d="M100 82V46M100 48q-10-8-16-2M100 48q10-8 16-2M100 48q-4-12-12-12M100 48q4-12 12-12" stroke="#2d6b3a" stroke-width="4" fill="none"/>'
 });
-
 /* ---------- écrans ---------- */
-const HER = [["sp","Jom galle walla jom suudu guurɗo","Époux ou épouse en vie",[["","Alaa (aucun)"],["m","Gorko (le mari)"],["f","Debbo gooto (1 épouse)"],["f2","Rewɓe 2 (2 épouses)"],["f3","Rewɓe 3 (3 épouses)"],["f4","Rewɓe 4 (4 épouses)"]]],["mere","Yumma maayɗo oo","Sa mère",[["","Alaa (non)"],["1","Ina wuuri (en vie)"]]],["pere","Baaba maayɗo oo","Son père",[["","Alaa (non)"],["1","Ina wuuri (en vie)"]]],["fils","Ɓiɓɓe worɓe","Fils"],["filles","Ɓiɓɓe rewɓe","Filles"],["freres","Banndiraaɓe worɓe, baaba e yumma gooto","Frères de même père et mère"],["soeurs","Banndiraaɓe rewɓe, baaba e yumma gooto","Sœurs de même père et mère"]];
-const HU = {MRU:["MRU","MRU"], FCFA:["FCFA","FCFA"], vaches:["na'i","vaches"], moutons:["baali walla be'i","moutons ou chèvres"], chameaux:["gelooɗi","chameaux"], part:["%","pourcentage"]};
-const HN = {Mari:"Gorko", "Épouse":"Jom suudu", "Épouses":"Jom suudu en", "Mère":"Yumma", "Père":"Baaba", Fille:"Ɓiɗɗo debbo", Filles:"Ɓiɓɓe rewɓe", Fils:"Ɓiɓɓe worɓe", "Sœur":"Banndiraaɗo debbo", "Sœurs":"Banndiraaɓe rewɓe", "Frère":"Banndiraaɗo gorko", "Frères":"Banndiraaɓe worɓe"};
+const HER = [["sp", "Jom galle walla jom suudu guurɗo", "Époux ou épouse en vie", [["", "Alaa (aucun)"], ["m", "Gorko (le mari)"], ["f", "Debbo gooto (1 épouse)"], ["f2", "Rewɓe 2 (2 épouses)"], ["f3", "Rewɓe 3 (3 épouses)"], ["f4", "Rewɓe 4 (4 épouses)"]]], ["mere", "Yumma maayɗo oo", "Sa mère", [["", "Alaa (non)"], ["1", "Ina wuuri (en vie)"]]], ["pere", "Baaba maayɗo oo", "Son père", [["", "Alaa (non)"], ["1", "Ina wuuri (en vie)"]]], ["fils", "Ɓiɓɓe worɓe", "Fils"], ["filles", "Ɓiɓɓe rewɓe", "Filles"], ["freres", "Banndiraaɓe worɓe, baaba e yumma gooto", "Frères de même père et mère"], ["soeurs", "Banndiraaɓe rewɓe, baaba e yumma gooto", "Sœurs de même père et mère"]];
+const HU = { MRU: ["MRU", "MRU"], FCFA: ["FCFA", "FCFA"], vaches: ["na'i", "vaches"], moutons: ["baali walla be'i", "moutons ou chèvres"], chameaux: ["gelooɗi", "chameaux"], part: ["%", "pourcentage"] };
+const HN = { Mari: "Gorko", "Épouse": "Jom suudu", "Épouses": "Jom suudu en", "Mère": "Yumma", "Père": "Baaba", Fille: "Ɓiɗɗo debbo", Filles: "Ɓiɓɓe rewɓe", Fils: "Ɓiɓɓe worɓe", "Sœur": "Banndiraaɗo debbo", "Sœurs": "Banndiraaɓe rewɓe", "Frère": "Banndiraaɗo gorko", "Frères": "Banndiraaɓe worɓe" };
 const hp = (p, f) => `<p style="margin-top:10px"><b lang="ff">${p}</b><small class="tr">${f}</small></p>`;
-let HI = {u:"vaches", T:"24", sp:"f", fils:"2", filles:"3"};
-const hesc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-const nf = (x, d) => x.toLocaleString("fr-FR", {maximumFractionDigits:d});
+let HI = { u: "vaches", T: "24", sp: "f", fils: "2", filles: "3" };
+const hesc = s => String(s !== null && s !== void 0 ? s : "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const nf = (x, d) => x.toLocaleString("fr-FR", { maximumFractionDigits: d });
 function herRes() {
-  const n = k => Math.min(99, Math.max(0, parseInt(HI[k]) || 0)), T = HI.u === "part" ? 100 : Math.max(0, parseFloat(String(HI.T || "").replace(/\s/g, "").replace(",", ".")) || 0), bete = /vaches|moutons|chameaux/.test(HI.u), dec = HI.u === "MRU" || HI.u === "FCFA" ? 0 : 2;
-  const r = partage({sp:(HI.sp || "")[0] || "", nw:+(HI.sp || "")[1] || 1, pere:n("pere"), mere:n("mere"), fils:n("fils"), filles:n("filles"), freres:n("freres"), soeurs:n("soeurs")});
-  if (!r.R.length) return hp("Suɓo donoowo gooto tawo.", "Choisissez au moins un héritier.");
-  let part = false; const U = HU[HI.u][0], rows = r.R.map(x => { const v = x.p / r.D * T, e = v / x.n; if (bete && Math.abs(e - Math.round(e)) > 1e-6) part = true; return `<tr><th><span lang="ff">${HN[x.nom]}${x.n > 1 ? " " + x.n : ""}</span><small class="tr">${x.n > 1 ? x.n + " " : ""}${hesc(x.nom.toLowerCase())} : ${x.why}</small></th><td><b lang="ff">${nf(e, dec)} ${U}</b>${x.n > 1 ? `<small class="tr">gooto kala (chacun) · fof (total) : ${nf(v, dec)}</small>` : ""}</td></tr>`; }).join("");
-  return `<table class="tb"><tbody>${rows}</tbody></table>${r.awl ? hp("Geɓe ɗee ɓurtii ko woodi koo: ɗe fof ɗe ustaama e ustu gooto ('awl).", "Les parts dépassaient le tout : elles sont toutes réduites dans la même proportion.") : ""}${r.reste > 1e-9 ? hp(`Heddii ${nf(r.reste / r.D * T, dec)} ${U}. Ɗum yahata ko e ɓurɗo ɓadaade bannge worɓe (taaniraaɗo, maama gorko, bappaaño, denɗi). So hay gooto alaa, naamno ceerno walla ñaawoowo.`, "Ce reste va au plus proche parent par les hommes (petit-fils, grand-père, oncle, cousin…). S'il n'y en a aucun, demandez à un ceerno ou au cadi.") : ""}${r.ecarte ? hp("Banndiraaɓe ndonataa ɗoo: baaba walla ɓiɗɗo gorko ina haɗa ɓe.", "Les frères et sœurs n'héritent pas ici : le père ou un fils les écarte.") : ""}${part ? hp("Geɓal yanii e feccere jawdi: ina waɗanee jawle ɗee coggu, ƴettuɗo jawdi timmundi ina yoɓa ko ɓurti koo.", "Une part tombe sur un morceau de bête : on fixe les prix, et celui qui prend la bête entière paie la différence.") : ""}`;
+    const n = k => Math.min(99, Math.max(0, parseInt(HI[k]) || 0)), T = HI.u === "part" ? 100 : Math.max(0, parseFloat(String(HI.T || "").replace(/\s/g, "").replace(",", ".")) || 0), bete = /vaches|moutons|chameaux/.test(HI.u), dec = HI.u === "MRU" || HI.u === "FCFA" ? 0 : 2;
+    const r = partage({ sp: (HI.sp || "")[0] || "", nw: +(HI.sp || "")[1] || 1, pere: n("pere"), mere: n("mere"), fils: n("fils"), filles: n("filles"), freres: n("freres"), soeurs: n("soeurs") });
+    if (!r.R.length)
+        return hp("Suɓo donoowo gooto tawo.", "Choisissez au moins un héritier.");
+    let part = false;
+    const U = HU[HI.u][0], rows = r.R.map(x => { const v = x.p / r.D * T, e = v / x.n; if (bete && Math.abs(e - Math.round(e)) > 1e-6)
+        part = true; return `<tr><th><span lang="ff">${HN[x.nom]}${x.n > 1 ? " " + x.n : ""}</span><small class="tr">${x.n > 1 ? x.n + " " : ""}${hesc(x.nom.toLowerCase())} : ${x.why}</small></th><td><b lang="ff">${nf(e, dec)} ${U}</b>${x.n > 1 ? `<small class="tr">gooto kala (chacun) · fof (total) : ${nf(v, dec)}</small>` : ""}</td></tr>`; }).join("");
+    return `<table class="tb"><tbody>${rows}</tbody></table>${r.awl ? hp("Geɓe ɗee ɓurtii ko woodi koo: ɗe fof ɗe ustaama e ustu gooto ('awl).", "Les parts dépassaient le tout : elles sont toutes réduites dans la même proportion.") : ""}${r.reste > 1e-9 ? hp(`Heddii ${nf(r.reste / r.D * T, dec)} ${U}. Ɗum yahata ko e ɓurɗo ɓadaade bannge worɓe (taaniraaɗo, maama gorko, bappaaño, denɗi). So hay gooto alaa, naamno ceerno walla ñaawoowo.`, "Ce reste va au plus proche parent par les hommes (petit-fils, grand-père, oncle, cousin…). S'il n'y en a aucun, demandez à un ceerno ou au cadi.") : ""}${r.ecarte ? hp("Banndiraaɓe ndonataa ɗoo: baaba walla ɓiɗɗo gorko ina haɗa ɓe.", "Les frères et sœurs n'héritent pas ici : le père ou un fils les écarte.") : ""}${part ? hp("Geɓal yanii e feccere jawdi: ina waɗanee jawle ɗee coggu, ƴettuɗo jawdi timmundi ina yoɓa ko ɓurti koo.", "Une part tombe sur un morceau de bête : on fixe les prix, et celui qui prend la bête entière paie la différence.") : ""}`;
 }
 const herForm = () => `<div class="inh"><p lang="ff">Limu ko heddii caggal surgol, ñamaale e wasiya.</p><p class="fr">Comptez d'abord ce qui reste après l'enterrement, les dettes et le testament.</p><div class="two"><div><label for="hT"><span lang="ff">Limoore</span><small class="tr">Quantité</small></label><input id="hT" data-h="T" inputmode="decimal" value="${hesc(HI.T)}"></div><div><label for="hU"><span lang="ff">Ko feccetee</span><small class="tr">En quoi</small></label><select id="hU" data-h="u">${Object.entries(HU).map(([k, v]) => `<option value="${k}" ${HI.u === k ? "selected" : ""}>${v[0] === v[1] ? v[0] : v[0] + " (" + v[1] + ")"}</option>`).join("")}</select></div></div><div class="two">${HER.map(([k, l, lf, o]) => `<div><label for="h-${k}"><span lang="ff">${l}</span><small class="tr">${lf}</small></label>${o ? `<select id="h-${k}" data-h="${k}">${o.map(([v, t]) => `<option value="${v}" ${(HI[k] || "") === v ? "selected" : ""}>${t}</option>`).join("")}</select>` : `<input id="h-${k}" data-h="${k}" type="number" inputmode="numeric" min="0" max="99" value="${hesc(HI[k] || "0")}">`}</div>`).join("")}</div><div id="hR" aria-live="polite">${herRes()}</div><p lang="ff" style="margin-top:12px">Hiisa oo ko donooɓe dow ɓee tan. So taaniraaɓe, maamaaji, banndiraaɓe bannge gooto walla reedu ina ngoodi, yah to ceerno walla ñaawoowo.</p><p class="fr">Ce calcul couvre les héritiers ci-dessus. S'il y a des petits-enfants, des grands-parents, des demi-frères, une grossesse ou un décès en chaîne, le partage change : faites-le faire par un ceerno ou un cadi.</p></div>`;
-for (const ev of ["input", "change"]) document.addEventListener(ev, e => { const k = e.target.dataset?.h; if (!k) return; HI[k] = e.target.value; document.getElementById("hR").innerHTML = herRes(); });
+for (const ev of ["input", "change"])
+    document.addEventListener(ev, e => { var _a; const k = (_a = e.target.dataset) === null || _a === void 0 ? void 0 : _a.h; if (!k)
+        return; HI[k] = e.target.value; document.getElementById("hR").innerHTML = herRes(); });

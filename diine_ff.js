@@ -584,12 +584,31 @@ Hol adiiɗo goonɗinde mo?|Khadiijata|Umar|Abuu Lahab
 Ferngo waɗi ko hitaande honnde?|622|570|632
 `;
 { // jokkondirde pulaar e farayse
-  let id = "", n = 0; const M = {};
-  for (const l of DIINE_FF.trim().split("\n")) if (l[0] === "@") M[id = l.slice(1)] = []; else M[id].push(l);
-  for (const c of DIINE) {
-    for (const s of c.S) { const f = M[s.id] || []; if (s.g !== "c" && f.length !== s.L.length) console.error("DIINE", s.id, f.length, s.L.length);
-      if (s.g === "t") s.P = f.map((l, i) => { const x = l.split("|"); if (x.length !== s.L[i]?.length) console.error("DIINE", s.id, i); return x; });
-      else if (s.g === "a") s.P = f; else s.L.forEach((x, i) => { if (f[i]) x[0] = f[i]; }); }
-    const q = M[c.id + "?"] || []; if (q.length !== c.Q.length) console.error("DIINE ?", c.id); c.Q.forEach((x, i) => { const [a, ...o] = q[i].split("|"); x[2] = a; x[3] = o; if (o.length !== x[1].length) console.error("DIINE ?", c.id, i); });
-  }
+    let id = "", n = 0;
+    const M = {};
+    for (const l of DIINE_FF.trim().split("\n"))
+        if (l[0] === "@")
+            M[id = l.slice(1)] = [];
+        else
+            M[id].push(l);
+    for (const c of DIINE) {
+        for (const s of c.S) {
+            const f = M[s.id] || [];
+            if (s.g !== "c" && f.length !== s.L.length)
+                console.error("DIINE", s.id, f.length, s.L.length);
+            if (s.g === "t")
+                s.P = f.map((l, i) => { var _a; const x = l.split("|"); if (x.length !== ((_a = s.L[i]) === null || _a === void 0 ? void 0 : _a.length))
+                    console.error("DIINE", s.id, i); return x; });
+            else if (s.g === "a")
+                s.P = f;
+            else
+                s.L.forEach((x, i) => { if (f[i])
+                    x[0] = f[i]; });
+        }
+        const q = M[c.id + "?"] || [];
+        if (q.length !== c.Q.length)
+            console.error("DIINE ?", c.id);
+        c.Q.forEach((x, i) => { const [a, ...o] = q[i].split("|"); x[2] = a; x[3] = o; if (o.length !== x[1].length)
+            console.error("DIINE ?", c.id, i); });
+    }
 }

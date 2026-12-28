@@ -1,2 +1,2 @@
-window.CONTENU={};
-window.ELEVE=true;
+window.CONTENU = {};
+window.ELEVE = true;

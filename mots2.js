@@ -384,45 +384,22 @@ soigner|safrude||soigner|to treat|tou triit|curar|curare|عَالَجَ
 mesurer|fonndude||mesurer|to measure|tou mè-jeur|medir|misurare|قَاسَ
 corriger|feewnude||corriger, réparer|to repair|tou ri-pèr|corregir|correggere|أَصْلَحَ
 `.trim().split("\n").reduce((T, l) => {
-  if (l[0] === "@") { if (l[1] === "=") return THEMES.find(t => t[0] === l.slice(2)); const [i, fr, pl] = l.slice(1).split("|"), t = [i, fr, pl, ""]; THEMES.push(t); FF[fr] = pl; return t; }
-  const [i, pl, p, fr, en, enL, es, it, ar] = l.split("|"), id = T[0] + "-" + i; NEW9.add(id); T[3] = (T[3].trim() + `\n${i}|${pl}|${p}|${fr}`).trim(); LGW[id] = {en, enL, es, it, ar}; return T;
+    if (l[0] === "@") {
+        if (l[1] === "=")
+            return THEMES.find(t => t[0] === l.slice(2));
+        const [i, fr, pl] = l.slice(1).split("|"), t = [i, fr, pl, ""];
+        THEMES.push(t);
+        FF[fr] = pl;
+        return t;
+    }
+    const [i, pl, p, fr, en, enL, es, it, ar] = l.split("|"), id = T[0] + "-" + i;
+    NEW9.add(id);
+    T[3] = (T[3].trim() + `\n${i}|${pl}|${p}|${fr}`).trim();
+    LGW[id] = { en, enL, es, it, ar };
+    return T;
 }, null);
-
 // Proverbes relevés dans des sources écrites en pulaar (janngu.com, pulaar.org, Persée)
-PROVERBS.push(
-["savoir","So a anndii a anndaa, a anndan; so a anndaa a anndaa, a anndataa.","Si tu sais que tu ne sais pas, tu sauras ; si tu ne sais pas que tu ne sais pas, tu ne sauras pas."],
-["nehdi","Nehdi ko damal ganndal.","La bonne éducation est la porte du savoir."],
-["cellal","Cellal ko afo ngalu.","La santé est l'aînée de la richesse : elle passe avant."],
-["mawdo","Mawɗo ko faawru ganndal.","L'ancien est un grenier de savoir."],
-["demngal","Ɗemngal ko gaño joom mum.","La langue est l'ennemie de son maître : attention à ce qu'on dit."],
-["fenaande","Fenaande ina roƴa, goonga hirnda heɓtoo ɗum haa daɗtoo.","Le mensonge part tôt ; la vérité part le soir, le rattrape et le dépasse."],
-["luggeendi","Luggeendi tinndol alaa ɗo haaɗi.","La profondeur d'un proverbe n'a pas de limite."],
-["golle","Golle moƴƴe ɓuri haala.","Les bonnes actions valent mieux que les paroles."],
-["bamtaare","Ko muñal addata ɓamtaare.","C'est la patience qui apporte le progrès."]);
-
+PROVERBS.push(["savoir", "So a anndii a anndaa, a anndan; so a anndaa a anndaa, a anndataa.", "Si tu sais que tu ne sais pas, tu sauras ; si tu ne sais pas que tu ne sais pas, tu ne sauras pas."], ["nehdi", "Nehdi ko damal ganndal.", "La bonne éducation est la porte du savoir."], ["cellal", "Cellal ko afo ngalu.", "La santé est l'aînée de la richesse : elle passe avant."], ["mawdo", "Mawɗo ko faawru ganndal.", "L'ancien est un grenier de savoir."], ["demngal", "Ɗemngal ko gaño joom mum.", "La langue est l'ennemie de son maître : attention à ce qu'on dit."], ["fenaande", "Fenaande ina roƴa, goonga hirnda heɓtoo ɗum haa daɗtoo.", "Le mensonge part tôt ; la vérité part le soir, le rattrape et le dépasse."], ["luggeendi", "Luggeendi tinndol alaa ɗo haaɗi.", "La profondeur d'un proverbe n'a pas de limite."], ["golle", "Golle moƴƴe ɓuri haala.", "Les bonnes actions valent mieux que les paroles."], ["bamtaare", "Ko muñal addata ɓamtaare.", "C'est la patience qui apporte le progrès."]);
 // Devinettes nouvelles, écrites pour l'application (pas des devinettes anciennes)
-RIDDLES.push(
-["koode","Jamma ina njalta, ñalawma ina cuuɗoo.","Elles sortent la nuit et se cachent le jour.","koode : les étoiles"],
-["laana","Ina yaha dow ndiyam, yoolotaako.","Elle va sur l'eau et ne coule pas.","laana : la pirogue"],
-["langue","Ina haala sahaa kala, kono yaltataa galle mum.","Elle parle tout le temps, mais elle ne sort pas de sa maison.","ɗemngal : la langue"],
-["deftere","Alaa hunuko, kono ina janngina yimɓe.","Il n'a pas de bouche, mais il enseigne les gens.","deftere : le livre"],
-["laawol","Ina yaha haa wuro, kono ummotaako.","Il va jusqu'au village, mais il ne se lève pas.","laawol : le chemin"],
-["henndu","Ina dogga, ina haala, kono yiyotaako.","Il court, il parle, mais on ne le voit pas.","henndu : le vent"],
-["feu","Ina ñaama leɗɗe, kono yarataa ndiyam.","Il mange du bois, mais il ne boit pas d'eau.","jaayngol : le feu"],
-["gite","Ko ɗiɗi, ina njiya huunde fof, kono njiyondirtaa.","Ils sont deux, ils voient tout, mais ils ne se voient pas.","gite : les yeux"],
-["nagge","Ina ñaama huɗo, ina rokka kosam.","Elle mange de l'herbe et donne du lait.","nagge : la vache"],
-["abeille","Ina rokka njuumri, kono ina fiɗa.","Elle donne du miel, mais elle pique.","ñaaku : l'abeille"],
-["lekki","Ina darii jamma e ñalawma, jooɗotaako.","Il est debout nuit et jour, il ne s'assoit pas.","lekki : l'arbre"],
-["porte","Yimɓe ina naata, yimɓe ina njalta, kono dirataa.","Les gens entrent, les gens sortent, mais elle ne s'en va pas.","damal : la porte"],
-["ombre","Ina rewi e am, kono haalataa.","Elle me suit, mais elle ne parle pas.","mbeelu : l'ombre"],
-["nom","Ko aan jeyi ɗum, kono yimɓe ɓuri ma haalde ɗum.","C'est à toi, mais les autres le disent plus que toi.","innde : le nom"],
-["houe","Ina rema ngesa, kono ñaamataa gawri.","Elle cultive le champ, mais elle ne mange pas de mil.","jalo : la houe"],
-["doigts","Ko sappo, ina ngollida sahaa kala.","Ils sont dix et travaillent toujours ensemble.","peɗeeli : les doigts"],
-["moustique","Ina famɗi, kono ina haɗa mawɓe ɗaanaade.","Il est petit, mais il empêche les grands de dormir.","ɓowngu : le moustique"]);
-
-DIALOGS.push(
-["dl-galle","famille-mere","To galle","À la maison","Neene, mi arii.|Maman, je suis arrivé.\nBismilla. Aɗa heyɗi?|Bienvenue. As-tu faim ?\nEey, mbeɗe heyɗi.|Oui, j'ai faim.\nLootu juuɗe maa tawo.|Lave-toi d'abord les mains.\nMi lootii ɗe.|Je les ai lavées.\nJooɗo, ñaam.|Assieds-toi, mange.\nÑamri ndii ina weli. A jaaraama, neene.|Le repas est bon. Merci, maman."],
-["dl-tel","maison-telephone","E telefoŋ","Au téléphone","Jam ñalli?|Bonjour.\nJam tan. Hol mo haalata?|En paix. Qui parle ?\nKo miin, Demmba.|C'est moi, Demba.\nHol to ngon-ɗaa?|Où es-tu ?\nMbeɗe woni to luumo.|Je suis au marché.\nHol nde ngartataa?|Quand reviens-tu ?\nKikiiɗe. Haa yeeso.|Ce soir. À tout à l'heure."],
-["dl-route","maison-chemin","E laawol","En route","Jam ñalli? Hol to duɗal woni?|Bonjour. Où est l'école ?\nRew laawol ngol, refti a firloo ñaamo.|Suis la route, puis tourne à droite.\nIna woɗɗi?|C'est loin ?\nAlaa, woɗɗaani.|Non, ce n'est pas loin.\nA jaaraama.|Merci.\nYah e jam.|Va en paix."],
-["dl-champ","nature-champ","To ngesa","Au champ","Baaba, hol ko ndematen hannde?|Papa, que cultivons-nous aujourd'hui ?\nNdematen ko gawri.|Nous cultivons du mil.\nToɓo ina ara?|Est-ce que la pluie vient ?\nEey, duule ina ɓawli.|Oui, les nuages sont noirs.\nMi addii jalo maa.|J'ai apporté ta houe.\nMoƴƴi. Ngollen.|C'est bien. Travaillons."],
-["dl-betail","animaux-vache","E coggal","Près du troupeau","Hol to na'i ɗii ngoni?|Où sont les vaches ?\nIna ngoni ladde.|Elles sont en brousse.\nNa'i ɗii njarii?|Les vaches ont-elles bu ?\nEey, njarii to maayo.|Oui, elles ont bu au fleuve.\nNa'i jelu?|Combien de vaches ?\nNa'i noogaas.|Vingt vaches.\nƁiren kosam.|Trayons le lait."]);
+RIDDLES.push(["koode", "Jamma ina njalta, ñalawma ina cuuɗoo.", "Elles sortent la nuit et se cachent le jour.", "koode : les étoiles"], ["laana", "Ina yaha dow ndiyam, yoolotaako.", "Elle va sur l'eau et ne coule pas.", "laana : la pirogue"], ["langue", "Ina haala sahaa kala, kono yaltataa galle mum.", "Elle parle tout le temps, mais elle ne sort pas de sa maison.", "ɗemngal : la langue"], ["deftere", "Alaa hunuko, kono ina janngina yimɓe.", "Il n'a pas de bouche, mais il enseigne les gens.", "deftere : le livre"], ["laawol", "Ina yaha haa wuro, kono ummotaako.", "Il va jusqu'au village, mais il ne se lève pas.", "laawol : le chemin"], ["henndu", "Ina dogga, ina haala, kono yiyotaako.", "Il court, il parle, mais on ne le voit pas.", "henndu : le vent"], ["feu", "Ina ñaama leɗɗe, kono yarataa ndiyam.", "Il mange du bois, mais il ne boit pas d'eau.", "jaayngol : le feu"], ["gite", "Ko ɗiɗi, ina njiya huunde fof, kono njiyondirtaa.", "Ils sont deux, ils voient tout, mais ils ne se voient pas.", "gite : les yeux"], ["nagge", "Ina ñaama huɗo, ina rokka kosam.", "Elle mange de l'herbe et donne du lait.", "nagge : la vache"], ["abeille", "Ina rokka njuumri, kono ina fiɗa.", "Elle donne du miel, mais elle pique.", "ñaaku : l'abeille"], ["lekki", "Ina darii jamma e ñalawma, jooɗotaako.", "Il est debout nuit et jour, il ne s'assoit pas.", "lekki : l'arbre"], ["porte", "Yimɓe ina naata, yimɓe ina njalta, kono dirataa.", "Les gens entrent, les gens sortent, mais elle ne s'en va pas.", "damal : la porte"], ["ombre", "Ina rewi e am, kono haalataa.", "Elle me suit, mais elle ne parle pas.", "mbeelu : l'ombre"], ["nom", "Ko aan jeyi ɗum, kono yimɓe ɓuri ma haalde ɗum.", "C'est à toi, mais les autres le disent plus que toi.", "innde : le nom"], ["houe", "Ina rema ngesa, kono ñaamataa gawri.", "Elle cultive le champ, mais elle ne mange pas de mil.", "jalo : la houe"], ["doigts", "Ko sappo, ina ngollida sahaa kala.", "Ils sont dix et travaillent toujours ensemble.", "peɗeeli : les doigts"], ["moustique", "Ina famɗi, kono ina haɗa mawɓe ɗaanaade.", "Il est petit, mais il empêche les grands de dormir.", "ɓowngu : le moustique"]);
+DIALOGS.push(["dl-galle", "famille-mere", "To galle", "À la maison", "Neene, mi arii.|Maman, je suis arrivé.\nBismilla. Aɗa heyɗi?|Bienvenue. As-tu faim ?\nEey, mbeɗe heyɗi.|Oui, j'ai faim.\nLootu juuɗe maa tawo.|Lave-toi d'abord les mains.\nMi lootii ɗe.|Je les ai lavées.\nJooɗo, ñaam.|Assieds-toi, mange.\nÑamri ndii ina weli. A jaaraama, neene.|Le repas est bon. Merci, maman."], ["dl-tel", "maison-telephone", "E telefoŋ", "Au téléphone", "Jam ñalli?|Bonjour.\nJam tan. Hol mo haalata?|En paix. Qui parle ?\nKo miin, Demmba.|C'est moi, Demba.\nHol to ngon-ɗaa?|Où es-tu ?\nMbeɗe woni to luumo.|Je suis au marché.\nHol nde ngartataa?|Quand reviens-tu ?\nKikiiɗe. Haa yeeso.|Ce soir. À tout à l'heure."], ["dl-route", "maison-chemin", "E laawol", "En route", "Jam ñalli? Hol to duɗal woni?|Bonjour. Où est l'école ?\nRew laawol ngol, refti a firloo ñaamo.|Suis la route, puis tourne à droite.\nIna woɗɗi?|C'est loin ?\nAlaa, woɗɗaani.|Non, ce n'est pas loin.\nA jaaraama.|Merci.\nYah e jam.|Va en paix."], ["dl-champ", "nature-champ", "To ngesa", "Au champ", "Baaba, hol ko ndematen hannde?|Papa, que cultivons-nous aujourd'hui ?\nNdematen ko gawri.|Nous cultivons du mil.\nToɓo ina ara?|Est-ce que la pluie vient ?\nEey, duule ina ɓawli.|Oui, les nuages sont noirs.\nMi addii jalo maa.|J'ai apporté ta houe.\nMoƴƴi. Ngollen.|C'est bien. Travaillons."], ["dl-betail", "animaux-vache", "E coggal", "Près du troupeau", "Hol to na'i ɗii ngoni?|Où sont les vaches ?\nIna ngoni ladde.|Elles sont en brousse.\nNa'i ɗii njarii?|Les vaches ont-elles bu ?\nEey, njarii to maayo.|Oui, elles ont bu au fleuve.\nNa'i jelu?|Combien de vaches ?\nNa'i noogaas.|Vingt vaches.\nƁiren kosam.|Trayons le lait."]);

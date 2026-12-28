@@ -1,5 +1,6 @@
 // Version 5.0 : pulaar ina adoo, farayse ina rewa heen. Tout texte français resté seul reçoit ici son pulaar.
-const FF = {}; const FFR = [];
+const FF = {};
+const FFR = [];
 for (const l of `
 Alphabet|Alkule
 Studio|Studio
@@ -296,7 +297,10 @@ Vous avez hésité|Ɗo a sikkitii
 Récit gardé.|Taalol ngol mooftaama.
 L'espace de stockage est plein.|Moofturde ndee heewi.
 Votre logo|Logo maa
-`.trim().split("\n")) { const i = l.indexOf("|"); FF[l.slice(0, i)] = l.slice(i + 1); }
+`.trim().split("\n")) {
+    const i = l.indexOf("|");
+    FF[l.slice(0, i)] = l.slice(i + 1);
+}
 const F = (re, f) => FFR.push([re, f]);
 F(/^(\d+) leçons? finies?$/, m => `Janndeeji ${m[1]} gasii`);
 F(/^sur (\d+)$/, m => `e nder ${m[1]}`);
@@ -326,13 +330,37 @@ F(/^Enregistrer en série : (\d+) sons$/, m => `Nanngu jokkondirɗe: sawtooji ${
 F(/^(\d+) mots?$/, m => `Kelme ${m[1]}`);
 F(/^(\d+) sons gardés\..*$/, m => `Sawtooji ${m[1]} mooftaama. Hoto yejjit moofturde.`);
 F(/^· raconté par (.*)$/, m => `· ko ${m[1]} haali`);
-const enFF = t => { if (Object.hasOwn(FF, t)) return FF[t] === t ? "" : FF[t]; for (const [r, f] of FFR) { const m = t.match(r); if (m) return f(m); } return ""; };
+const enFF = t => { if (Object.hasOwn(FF, t))
+    return FF[t] === t ? "" : FF[t]; for (const [r, f] of FFR) {
+    const m = t.match(r);
+    if (m)
+        return f(m);
+} return ""; };
 function ffNode(n) {
-  const t = n.data.trim().replace(/\s+/g, " "), p = n.parentElement; if (!t || !p || p.closest('[lang=ff],[lang=ar],.lx,.tr,script,style,textarea,svg,#serie')) return;
-  const f = enFF(t); if (!f) return;
-  if (p.tagName === "OPTION") { n.data = f + " (" + t + ")"; return; }
-  const prev = p.previousElementSibling; if (prev?.matches?.("[lang=ff]") && p.tagName !== "BUTTON" && prev.tagName !== "DIV") return;
-  const a = document.createElement("span"), b = document.createElement("small"); a.lang = "ff"; a.textContent = f; b.className = "tr"; b.textContent = t; n.replaceWith(a, b);
+    var _a;
+    const t = n.data.trim().replace(/\s+/g, " "), p = n.parentElement;
+    if (!t || !p || p.closest('[lang=ff],[lang=ar],.lx,.tr,script,style,textarea,svg,#serie'))
+        return;
+    const f = enFF(t);
+    if (!f)
+        return;
+    if (p.tagName === "OPTION") {
+        n.data = f + " (" + t + ")";
+        return;
+    }
+    const prev = p.previousElementSibling;
+    if (((_a = prev === null || prev === void 0 ? void 0 : prev.matches) === null || _a === void 0 ? void 0 : _a.call(prev, "[lang=ff]")) && p.tagName !== "BUTTON" && prev.tagName !== "DIV")
+        return;
+    const a = document.createElement("span"), b = document.createElement("small");
+    a.lang = "ff";
+    a.textContent = f;
+    b.className = "tr";
+    b.textContent = t;
+    n.replaceWith(a, b);
 }
-function ffAll(r) { if (r.nodeType === 3) return ffNode(r); if (r.nodeType !== 1) return; const w = document.createTreeWalker(r, 4), L = []; let n; while (n = w.nextNode()) L.push(n); L.forEach(ffNode); }
-new MutationObserver(M => { for (const m of M) m.addedNodes.forEach(x => x.isConnected && ffAll(x)); }).observe(document.body, {childList:true, subtree:true});
+function ffAll(r) { if (r.nodeType === 3)
+    return ffNode(r); if (r.nodeType !== 1)
+    return; const w = document.createTreeWalker(r, 4), L = []; let n; while (n = w.nextNode())
+    L.push(n); L.forEach(ffNode); }
+new MutationObserver(M => { for (const m of M)
+    m.addedNodes.forEach(x => x.isConnected && ffAll(x)); }).observe(document.body, { childList: true, subtree: true });

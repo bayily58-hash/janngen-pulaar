@@ -1,7 +1,7 @@
 // Version 6.1 : nouveaux contes, écrits pour l'application. "#" id|image|titre pulaar|titre français ; puis phrase pulaar|phrase française
 PIC["obj-hoddu"] = '<path d="M18 74q-6-24 16-28l26-8 8 14-18 22q-14 16-32 0z" fill="#92481f"/><path d="M28 70q-2-14 12-16l16-4 4 6-12 14q-10 10-20 0z" fill="#f0b07a"/><path d="M60 46L104 16" stroke="#4a2316" stroke-width="7" stroke-linecap="round"/><path d="M32 68L102 14M36 72L106 20" stroke="#fff3c0" stroke-width="1.8"/><path d="M92 14l6 9M99 10l6 9" stroke="#c9361f" stroke-width="4" stroke-linecap="round"/>';
 PIC["obj-mbaggu"] = '<path d="M30 34q0 44 14 54h32q14-10 14-54z" fill="#92481f"/><ellipse cx="60" cy="34" rx="30" ry="11" fill="#fff3c0" stroke="#4a2316" stroke-width="3"/><path d="M32 46l12 40M46 48l6 40M60 48v40M74 48l-6 40M88 46L76 86" stroke="#ffc93c" stroke-width="3"/><path d="M20 12l28 18M100 12L72 30" stroke="#4a2316" stroke-width="5" stroke-linecap="round"/>';
-Object.assign(ALIAS, {hoddu:"obj-hoddu", mbaggu:"obj-mbaggu", sammba:"famille-homme", takko:"famille-femme", bukari:"famille-homme", hammel:"famille-enfant", laamɗo:"famille-pere", julanke:"famille-homme", defoowo:"famille-femme", nayeejo:"famille-pere", lacciri:"nourriture-couscous"});
+Object.assign(ALIAS, { hoddu: "obj-hoddu", mbaggu: "obj-mbaggu", sammba: "famille-homme", takko: "famille-femme", bukari: "famille-homme", hammel: "famille-enfant", laamɗo: "famille-pere", julanke: "famille-homme", defoowo: "famille-femme", nayeejo: "famille-pere", lacciri: "nourriture-couscous" });
 const TALEIMG = {};
 for (const b of `
 # conte-hoddu|obj-hoddu|Sammba e hoddu mum|Samba et son luth
@@ -121,17 +121,21 @@ Penda udditi nde e laawol: paaɓi ina ndiwa heen!|Penda l'ouvrit en chemin : des
 Takko jali, feccidi e Penda kosam mum.|Takko rit et partagea son lait avec Penda.
 Penda wii: jango mi wallat.|Penda dit : demain, j'aiderai.
 Moƴƴere majjataa.|Un bienfait n'est jamais perdu.
-`.trim().split(/^# /m).filter(Boolean)) { const [h, ...L] = b.trim().split("\n"), [id, img, pl, fr] = h.split("|"); TALEIMG[id] = img; TALES.push({id, pl, fr, lines:L.map(x => x.split("|"))}); }
+`.trim().split(/^# /m).filter(Boolean)) {
+    const [h, ...L] = b.trim().split("\n"), [id, img, pl, fr] = h.split("|");
+    TALEIMG[id] = img;
+    TALES.push({ id, pl, fr, lines: L.map(x => x.split("|")) });
+}
 // Jime : chansons écrites pour l'application. Les chansons d'un auteur s'ajoutent dans le Studio, avec son accord.
 const SONGS = [
-["ji-demngal","corps-langue","Ɗemngal am","Ma langue",["Ɗemngal neene am, ɗemngal am,|Langue de ma mère, ma langue,","mi janngat maa, mi winnda maa.|je t'apprendrai, je t'écrirai.","Baaba am haali maa,|Mon père t'a parlée,","taane am yimi maa,|ma grand-mère t'a chantée,","miin ne, mi reenat maa.|moi aussi, je te garderai.","Pulaar, pulaar, ɗemngal am,|Pulaar, pulaar, ma langue,","so mi yejjitii maa, mi majjii.|si je t'oublie, je suis perdu."]],
-["ji-maayo","nature-fleuve","Maayo men","Notre fleuve",["Maayo, maayo, maayo men,|Fleuve, fleuve, notre fleuve,","ndiyam maa ko nguurndam men.|ton eau est notre vie.","Subaka, laana ina yaha,|Le matin, la pirogue s'en va,","kikiiɗe, laana ina arta.|le soir, la pirogue revient.","Liɗɗi e nder, na'i e sara,|Les poissons dedans, les vaches au bord,","sukaaɓe ina njima, ina njala.|les enfants chantent et rient.","Maayo, maayo, maayo men,|Fleuve, fleuve, notre fleuve,","Alla reen maa, reena en.|que Dieu te garde et nous garde."]],
-["ji-jannde","maison-ecole","Ngaree janngen","Venez, apprenons",["Ngaree, ngaree, ngaree janngen,|Venez, venez, venez, apprenons,","worɓe e rewɓe, ngaree janngen!|hommes et femmes, venez, apprenons !","Mo janngaani hannde,|Celui qui n'étudie pas aujourd'hui,","jango ina naamnoo laawol.|demain demandera son chemin.","Deftere ko sehil,|Le livre est un ami,","kuɗol ko jalo:|le stylo est une houe :","remen hakkille men,|cultivons notre esprit,","coñen ganndal.|récoltons le savoir."]]
+    ["ji-demngal", "corps-langue", "Ɗemngal am", "Ma langue", ["Ɗemngal neene am, ɗemngal am,|Langue de ma mère, ma langue,", "mi janngat maa, mi winnda maa.|je t'apprendrai, je t'écrirai.", "Baaba am haali maa,|Mon père t'a parlée,", "taane am yimi maa,|ma grand-mère t'a chantée,", "miin ne, mi reenat maa.|moi aussi, je te garderai.", "Pulaar, pulaar, ɗemngal am,|Pulaar, pulaar, ma langue,", "so mi yejjitii maa, mi majjii.|si je t'oublie, je suis perdu."]],
+    ["ji-maayo", "nature-fleuve", "Maayo men", "Notre fleuve", ["Maayo, maayo, maayo men,|Fleuve, fleuve, notre fleuve,", "ndiyam maa ko nguurndam men.|ton eau est notre vie.", "Subaka, laana ina yaha,|Le matin, la pirogue s'en va,", "kikiiɗe, laana ina arta.|le soir, la pirogue revient.", "Liɗɗi e nder, na'i e sara,|Les poissons dedans, les vaches au bord,", "sukaaɓe ina njima, ina njala.|les enfants chantent et rient.", "Maayo, maayo, maayo men,|Fleuve, fleuve, notre fleuve,", "Alla reen maa, reena en.|que Dieu te garde et nous garde."]],
+    ["ji-jannde", "maison-ecole", "Ngaree janngen", "Venez, apprenons", ["Ngaree, ngaree, ngaree janngen,|Venez, venez, venez, apprenons,", "worɓe e rewɓe, ngaree janngen!|hommes et femmes, venez, apprenons !", "Mo janngaani hannde,|Celui qui n'étudie pas aujourd'hui,", "jango ina naamnoo laawol.|demain demandera son chemin.", "Deftere ko sehil,|Le livre est un ami,", "kuɗol ko jalo:|le stylo est une houe :", "remen hakkille men,|cultivons notre esprit,", "coñen ganndal.|récoltons le savoir."]]
 ];
 // Hamet Amadou Ly, avec son accord : ses vidéos s'ouvrent sur sa chaîne YouTube ; l'audio hors ligne s'importe dans le Studio.
 const HAMET = [
-["ji-hamet-jime","Jime pulaar","Chants et poèmes : Semmbe Joomiraaɗo, Fibnde ngondiigu, So mi yiyaaka janngo, Afrik, Darnga…","-3f3eYs-nXQ","16:10"],
-["ji-hamet-darnga","Darnga","Poème tiré de l'album Aadi","UVQtJa5jKtY","2:10"],
-["ji-hamet-tenkoobe","Tenkooɓe","Poème : les envahisseurs","BoWhexGaBKk","2:21"]
+    ["ji-hamet-jime", "Jime pulaar", "Chants et poèmes : Semmbe Joomiraaɗo, Fibnde ngondiigu, So mi yiyaaka janngo, Afrik, Darnga…", "-3f3eYs-nXQ", "16:10"],
+    ["ji-hamet-darnga", "Darnga", "Poème tiré de l'album Aadi", "UVQtJa5jKtY", "2:10"],
+    ["ji-hamet-tenkoobe", "Tenkooɓe", "Poème : les envahisseurs", "BoWhexGaBKk", "2:21"]
 ];
-const HAMETTV = [["Bojal","Le chant de bravoure des gens du goumal","g76Zihngvis","13:43"],["Gumalaa","Origine et sens d'un chant des Seɓɓe","mjQgqGfl8Ms","16 min"],["Saawaali","Le chant des Lawɓe","wcmt9fIboGE","6:34"],["Yeelaa","Le chant que les Awluɓe tiennent des Seɓɓe","AZq-nHSwoVQ","17 min"],["Pekaan","Le chant des pêcheurs","2aZ0mFOzX8Q","30 min"]];
+const HAMETTV = [["Bojal", "Le chant de bravoure des gens du goumal", "g76Zihngvis", "13:43"], ["Gumalaa", "Origine et sens d'un chant des Seɓɓe", "mjQgqGfl8Ms", "16 min"], ["Saawaali", "Le chant des Lawɓe", "wcmt9fIboGE", "6:34"], ["Yeelaa", "Le chant que les Awluɓe tiennent des Seɓɓe", "AZq-nHSwoVQ", "17 min"], ["Pekaan", "Le chant des pêcheurs", "2aZ0mFOzX8Q", "30 min"]];
