@@ -117,14 +117,40 @@
         vu = +localStorage.getItem("jp-installer") || 0;
     }
     catch (_b) { }
+    const android = /Android/i.test(navigator.userAgent), APK = "Janngen_Pulaar.apk";
+    if (android && !installe) {
+        let invite = null;
+        addEventListener("beforeinstallprompt", e => { var _a; e.preventDefault(); invite = e; (_a = document.getElementById("poseI")) === null || _a === void 0 ? void 0 : _a.removeAttribute("hidden"); });
+        addEventListener("DOMContentLoaded", () => {
+            var _a;
+            const p = document.createElement("p");
+            p.innerHTML = `<a class="apk" href="${APK}" download><b lang="ff">Ƴettu APK Android</b><small>Télécharger l'APK pour Android (1,2 Mo)</small></a>`;
+            (_a = document.querySelector("footer")) === null || _a === void 0 ? void 0 : _a.prepend(p);
+            if (Date.now() - vu < 3 * 864e5)
+                return;
+            const d = document.createElement("aside");
+            d.id = "pose";
+            d.setAttribute("aria-label", "Installer l'application");
+            d.innerHTML = `<img src="icone-180.png" alt=""><div><b lang="ff">Waɗ kuutorgal ngal e telefoŋ maa</b><small>Installer l'application sur votre téléphone</small><div class="poseB"><a href="${APK}" download>Télécharger l'APK</a><button id="poseI" ${invite ? "" : "hidden"}>Installer sans APK</button></div><small>Après le téléchargement, ouvrez le fichier et acceptez l'installation. Les scores faits sur ce site ne passent pas dans l'APK.</small></div><button class="x" aria-label="Fermer">✕</button>`;
+            const fin = () => { d.remove(); try {
+                localStorage.setItem("jp-installer", Date.now());
+            }
+            catch (_a) { } };
+            d.querySelector(".x").onclick = fin;
+            d.querySelector("a").onclick = () => setTimeout(fin, 800);
+            d.querySelector("#poseI").onclick = async () => { if (!invite)
+                return; invite.prompt(); await invite.userChoice; invite = null; fin(); };
+            document.body.append(d);
+        });
+    }
     if (ios && !installe && Date.now() - vu > 3 * 864e5)
         addEventListener("DOMContentLoaded", () => {
             const d = document.createElement("aside");
             d.id = "pose";
             d.setAttribute("aria-label", "Installer l'application");
             const p = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
-            d.innerHTML = `<img src="icone-180.png" alt=""><div><b lang="ff">Waɗ kuutorgal ngal e iPhone maa</b><small>Installer l'application sur votre iPhone</small><ol>${autre ? "<li>Ouvrez d'abord cette page dans <b>Safari</b>.</li>" : ""}<li>Touchez <b>Partager</b> ${p} (parfois rangé sous <b>•••</b>).</li><li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter (en haut)</b>.</li></ol><small>Installez avant de commencer : les scores faits ici ne suivent pas toujours.</small></div><button aria-label="Fermer">✕</button>`;
-            d.querySelector("button").onclick = () => { d.remove(); try {
+            d.innerHTML = `<img src="icone-180.png" alt=""><div><b lang="ff">Waɗ kuutorgal ngal e iPhone maa</b><small>Installer l'application sur votre iPhone</small><ol>${autre ? "<li>Ouvrez d'abord cette page dans <b>Safari</b>.</li>" : ""}<li>Touchez <b>Partager</b> ${p} (parfois rangé sous <b>•••</b>).</li><li>Choisissez <b>Sur l'écran d'accueil</b>, puis <b>Ajouter (en haut)</b>.</li></ol><small>Installez avant de commencer : les scores faits ici ne suivent pas toujours.</small></div><button class="x" aria-label="Fermer">✕</button>`;
+            d.querySelector(".x").onclick = () => { d.remove(); try {
                 localStorage.setItem("jp-installer", Date.now());
             }
             catch (_a) { } };
